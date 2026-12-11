@@ -1,0 +1,11 @@
+Model,Key Settings,RMSE_val,RMSE_holdout,Comment
+Dummy (mean),strategy=mean,0.3967 ± 0.0179,N/A,Baseline
+Ridge,alpha=23.357,0.1124 ± 0.0106,N/A,Base
+Lasso,alpha=0.0006,0.1122 ± 0.0105,N/A,Base
+ElasticNet,"alpha=0.0010, l1=0.5",0.1112 ± 0.0104,N/A,Base
+DecisionTree,max_depth=15,0.2030 ± 0.0147,N/A,Base
+RandomForest,"n_est=300, depth=20, min_split=2, min_leaf=1, max_feat=1.0",0.1403 ± 0.0133,N/A,Base
+Ridge_tuned,alpha=23.357,0.1123 ± 0.0105,N/A,Tuned
+Lasso_tuned,alpha=0.0006,0.1112 ± 0.0103,0.1151,Tuned (FINAL)
+ElasticNet_tuned,"alpha=0.0010, l1=0.5",0.1112 ± 0.0104,N/A,Tuned
+RandomForest_tuned,"n_est=400, depth=None, min_split=2, min_leaf=2, max_feat=0.5",0.1356 ± 0.0127,N/A,Tuned

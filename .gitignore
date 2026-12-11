@@ -1,0 +1,12 @@
+
+Data/
+
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# артефакты
+catboost_info/
+*.pkl
