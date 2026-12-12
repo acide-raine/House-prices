@@ -81,3 +81,6 @@ ORDINAL_COLS = {
 
 # Числовые колонки, которые на самом деле категориальные
 CATEGORICAL_NUMERICAL = ["MSSubClass", "MoSold", "YrSold"]
+
+MIN_AREA_FROM_EDA = 4000
+MAX_PRICE_FROM_EDA = 200000

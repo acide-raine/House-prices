@@ -11,11 +11,8 @@ from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.dummy import DummyRegressor
 
-try:
-    from catboost import CatBoostRegressor
-    CATBOOST_AVAILABLE = True
-except ImportError:
-    CATBOOST_AVAILABLE = False
+from catboost import CatBoostRegressor
+
 
 
 def get_preprocessing_pipeline(
@@ -181,8 +178,6 @@ def get_catboost_pipeline(
     
     CatBoost работает с категориями нативно, поэтому используем упрощённую предобработку.
     """
-    if not CATBOOST_AVAILABLE:
-        return None
     
     # Для CatBoost нужно только заполнить пропуски
     # Категориальные признаки передаются в fit()

@@ -14,7 +14,7 @@ __all__ = [
     "SCORING", "ADDITIONAL_SCORING", "DROP_COLS",
     "QUALITY_ORDER", "BASEMENT_EXPOSURE_ORDER", "BASEMENT_FINISH_ORDER",
     "FUNCTIONAL_ORDER", "PAVED_DRIVE_ORDER", "FENCE_ORDER", "GARAGE_FINISH_ORDER",
-    "NA_AS_NONE_CAT", "NA_AS_ZERO_NUM", "ORDINAL_COLS", "CATEGORICAL_NUMERICAL",
+    "NA_AS_NONE_CAT", "NA_AS_ZERO_NUM", "ORDINAL_COLS", "CATEGORICAL_NUMERICAL", "MIN_AREA_FROM_EDA", "MAX_PRICE_FROM_EDA"
     # Preprocessing functions
     "load_data", "check_na_strings", "clean_data", "remove_outliers_train", "get_feature_columns",
     "log_target", "exp_target",
@@ -27,5 +27,4 @@ __all__ = [
     "grid_search", "randomized_search", "evaluate_on_holdout", "refit_on_full",
     # Reporting
     "init_decisions_log", "log_decision", "log_prediction", "format_results_table",
-    "print_results_table", "save_submission", "write_conclusions", "write_report",
-]
+    "print_results_table", "save_submission", "write_conclusions", "write_report",]

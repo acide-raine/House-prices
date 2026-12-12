@@ -88,7 +88,7 @@ def clean_data(df: pd.DataFrame, is_train: bool = True) -> pd.DataFrame:
     return df
 
 
-def remove_outliers_train(df: pd.DataFrame, y: pd.Series) -> tuple[pd.DataFrame, pd.Series]:
+def remove_outliers_train(df: pd.DataFrame, y: pd.Series, MIN_AREA_FROM_EDA: int, MAX_PRICE_FROM_EDA: int) -> tuple[pd.DataFrame, pd.Series]:
     """Удалить выбросы только из обучающей выборки.
     
     На основе GrLivArea vs SalePrice: удаляем дома с GrLivArea > 4000 и низкой ценой.
@@ -96,12 +96,14 @@ def remove_outliers_train(df: pd.DataFrame, y: pd.Series) -> tuple[pd.DataFrame,
     Args:
         df: Обучающие признаки
         y: Обучающий таргет (log SalePrice)
+        MIN_AREA_FROM_EDA : int минимальная площадь из EDA
+        MAX_PRICE_FROM_EDA: int максимальная цена из EDA
         
     Returns:
         Кортеж (очищенный_df, очищенный_y)
     """
     # Известные выбросы из EDA: большая GrLivArea, но низкая цена
-    mask = ~((df["GrLivArea"] > 4000) & (y < np.log(200000)))
+    mask = ~((df["GrLivArea"] > MIN_AREA_FROM_EDA) & (y < np.log(MAX_PRICE_FROM_EDA)))
     return df[mask].reset_index(drop=True), y[mask].reset_index(drop=True)
 
 
